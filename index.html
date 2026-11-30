@@ -90,6 +90,18 @@ function passi(os) {
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => passi(b.dataset.os)));
 const ua = navigator.userAgent; passi(/Windows/.test(ua) ? 'win' : /Linux|X11/.test(ua) && !/Android/.test(ua) ? 'linux' : 'mac');
 
+/* link di invito omnia.ennous.it/#OMN-XXXX-...: il codice sta dopo il #, che il browser non manda al sito.
+   Riempie il campo e lo toglie dalla barra degli indirizzi; lo scaricamento parte solo con il pulsante. */
+(() => {
+  let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  h = h.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+  if (!/^OMN/.test(h) || h.replace(/-/g, '').length < 8) return;
+  $('codice').value = h;
+  $('m').className = 'msg ok'; $('m').textContent = 'Codice invito inserito dal link: premi SCARICA OMNIA.';
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  $('go').focus({preventScroll: true});
+})();
+
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
   const codice = $('codice').value.trim(), m = $('m'), b = $('go');
@@ -104,7 +116,7 @@ $('f').addEventListener('submit', async e => {
     }
     const blob = await r.blob();
     const nome = ((r.headers.get('content-disposition') || '').match(/filename="([^"]+)"/) || [])[1] || 'omnia.zip';
-    cartella = nome.replace(/\.zip$/, '');
+    cartella = nome.replace(/\.zip$/, '').replace(/[^A-Za-z0-9._-]/g, '') || 'omnia';  // finisce nei passi in HTML: solo caratteri sicuri
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     m.className = 'msg ok'; m.textContent = `Scaricato ${nome} (versione ${r.headers.get('x-omnia-versione') || ''}). Ora installalo:`;
