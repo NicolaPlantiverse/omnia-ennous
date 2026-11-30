@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Come usare OMNIA da sola e insieme a Claude, ChatGPT e Gemini. Guida per le persone invitate.">
+<title>OMNIA · Guida</title>
+<style>
+@font-face{font-family:Michroma;src:url(../fonts/michroma-latin.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--void:#02030a;--panel:#0a0c17;--ink:#f2f4fb;--soft:#cfd5ee;--mute:#8f97b8;--line:rgba(170,185,230,.16);
+  --azure:#7fd3ff;--ok:#9fe8c0;--warn:#ffd28a;
+  --wide:Michroma,"Eurostile","Arial Black",sans-serif;--sans:Inter,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--void);color:var(--ink);font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px max(16px,5vw);font:400 11px/1 var(--wide);letter-spacing:.5em}
+.top a{color:var(--mute);text-decoration:none;font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.top a:hover{color:#fff}
+main{max-width:860px;margin:0 auto;padding:30px max(16px,4vw) 90px}
+.eyebrow{font:400 9px/1 var(--wide);letter-spacing:.42em;color:var(--mute);margin:0 0 18px}
+h1{margin:0 0 18px;font:400 clamp(28px,5vw,46px)/1.1 var(--wide);letter-spacing:.2em;text-shadow:0 0 30px rgba(127,211,255,.35)}
+.lead{margin:0 0 34px;color:var(--soft);font-weight:300;font-size:17px;max-width:60ch}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 46px}
+nav.toc a{color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font:500 12px/1 var(--sans)}
+nav.toc a:hover{color:#fff;border-color:rgba(210,220,255,.5)}
+section{margin:0 0 54px;scroll-margin-top:20px}
+h2{font:400 13px/1.4 var(--wide);letter-spacing:.3em;margin:0 0 6px;color:#fff}
+.sub{color:var(--mute);margin:0 0 20px;font-size:14px}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 8px}
+p{margin:0 0 12px;color:var(--soft)}
+ol,ul{margin:0 0 14px;padding-left:22px;color:var(--soft)}
+li{margin:0 0 7px}
+strong{color:#fff;font-weight:600}
+code{font:400 13px/1.5 var(--mono);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:#fff}
+pre{margin:10px 0 16px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+pre code{background:none;border:0;padding:0;font-size:13px;line-height:1.65;white-space:pre}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 16px}
+.card.ok{border-color:rgba(159,232,192,.35)}
+.card.warn{border-color:rgba(255,210,138,.35)}
+.tag{display:inline-block;font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid currentColor;margin:0 0 10px}
+.tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}.tag.mute{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.grid .card{margin:0}
+.grid h3{margin:0 0 6px}
+.grid p{font-size:14px;margin:0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 16px}
+th{font:500 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--soft)}
+td:first-child{white-space:nowrap}
+.wrap{overflow-x:auto}
+footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:20px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="top"><span>OMNIA</span><a href="../">Scarica</a></div>
+<main>
+  <p class="eyebrow">GUIDA PER LE PERSONE INVITATE · VERSIONE 1.1</p>
+  <h1>Come usare OMNIA</h1>
+  <p class="lead">OMNIA legge le cartelle che scegli, sul tuo computer, e ne fa una rete di documenti e concetti. La usi da sola, nel browser e dal terminale, oppure la colleghi al tuo assistente AI, così risponde partendo dai tuoi documenti invece che da zero.</p>
+
+  <nav class="toc">
+    <a href="#avvio">Primo avvio</a><a href="#sola">OMNIA da sola</a><a href="#claude">Con Claude</a><a href="#chatgpt">Con ChatGPT</a>
+    <a href="#gemini">Con Gemini</a><a href="#privacy">Che cosa esce dal computer</a><a href="#comandi">Comandi</a><a href="#aiuto">Se qualcosa non va</a>
+  </nav>
+
+  <section id="avvio">
+    <h2>1 · PRIMO AVVIO</h2>
+    <p class="sub">Una volta sola, circa 15 minuti su un Mac nuovo.</p>
+    <ol>
+      <li>Apri il link che hai ricevuto: il codice invito è già inserito. Premi <strong>SCARICA OMNIA</strong>.</li>
+      <li>In Download fai doppio clic sullo zip: nasce la cartella <code>omnia-1.1.0</code>.</li>
+      <li>Apri il Terminale (Applicazioni › Utility) e scrivi:
+<pre><code>bash ~/Downloads/omnia-1.1.0/install.sh</code></pre>
+        Su un Mac nuovo macOS chiede prima di installare gli strumenti da riga di comando di Apple: premi Installa, aspetta e rilancia lo stesso comando. Su Windows si usa <code>install.ps1</code>.</li>
+      <li>Si apre il benvenuto nel browser: scrivi di nuovo il codice invito, un nome e una password a tua scelta. La password resta sul tuo computer.</li>
+      <li>Scegli la cartella da leggere. Per cominciare va bene una cartella di lavoro con note, PDF e documenti Word, per esempio dentro Documenti. Non il disco intero né la cartella Download: OMNIA legge tutto quello che c'è dentro.</li>
+      <li>Guarda la rete che nasce: ogni documento prende il suo posto, con la scala del tempo sotto.</li>
+    </ol>
+    <p>Da qui in avanti i comandi si scrivono nella cartella di OMNIA:</p>
+<pre><code>cd ~/Downloads/omnia-1.1.0</code></pre>
+  </section>
+
+  <section id="sola">
+    <h2>2 · OMNIA DA SOLA</h2>
+    <p class="sub">Senza nessun assistente AI: tutto resta sul tuo computer.</p>
+    <h3>Nel browser</h3>
+<pre><code>./omnia open</code></pre>
+    <p>Tre viste della stessa rete: <strong>Cervello</strong>, <strong>Filamenti</strong> e <strong>Grafo</strong>. Clicca un concetto per vedere i documenti che lo contengono, la sua storia negli anni e i concetti vicini. Su un documento, il pulsante <strong>Azioni ▾</strong> trova le altre versioni, le note che lo citano, prepara un PDF, una bozza di mail o le scadenze.</p>
+    <h3>Dal terminale</h3>
+<pre><code>./omnia search "bilancio idrico"     # ricerca con percorso, righe e data
+./omnia add                          # una cartella in più
+./omnia remove                       # togli il permesso a una cartella</code></pre>
+    <p>Con Ollama installato (gratuito) la ricerca capisce anche il significato, non solo le parole. <code>./omnia doctor</code> ti dice che cosa manca su questo computer e lo propone una cosa alla volta.</p>
+  </section>
+
+  <section id="claude">
+    <h2>3 · CON CLAUDE</h2>
+    <p class="sub">Il collegamento più completo. Serve Claude Code (il programma da terminale di Anthropic) con un piano Claude Pro o Max.</p>
+    <div class="card ok"><span class="tag ok">Collegato da OMNIA</span>
+      <p>OMNIA si collega a Claude Code da sola. Se installi Claude Code dopo OMNIA, aprilo una volta, accedi al tuo account e poi scrivi:</p>
+<pre><code>./omnia mcp        # gli strumenti di memoria dentro Claude Code
+./omnia memoria    # memoria condivisa degli agenti e regola «cerca prima in OMNIA»
+./omnia skills     # le sette skill: stanza, follie, creativity, evolve, superevolve, consiglio, armonia</code></pre>
+      <p>Poi apri una sessione nuova di Claude Code.</p>
+    </div>
+    <h3>Come si usa</h3>
+    <ul>
+      <li>Chiedi come faresti a un collega: «cerca in OMNIA che cosa abbiamo deciso sul preventivo di marzo». Claude usa <code>memory_search</code>, apre solo le note che servono e cita percorso e data.</li>
+      <li><strong>/omnia-stanza</strong> «la tua richiesta»: Claude propone, un secondo modello obietta con obiezioni numerate, Claude risponde a ognuna fino all'accordo. Poi costruisce passo per passo. Funziona anche dal pulsante ◇ STANZA nella vista.</li>
+      <li><strong>/omnia-follie</strong>: idee audaci che passano quattro filtri: audace, meccanismo plausibile, prova piccola, risultato concreto.</li>
+      <li><strong>/omnia-creativity</strong>: da una nota con un dato che non torna nascono al più tre ipotesi, ognuna con la prova più economica per smentirla.</li>
+      <li><strong>/omnia-evolve</strong> a fine sessione: trasforma il lavoro fatto in pochi fatti solidi nella memoria, così la volta dopo Claude riparte da lì. È la skill di auto-apprendimento.</li>
+      <li><strong>/omnia-superevolve</strong> «tema»: confronta quello che sai con i migliori articoli, preprint, brevetti e repository al mondo, verifica ogni fonte sull'originale e propone al più 5 miglioramenti, ognuno con una prova. Scrive in memoria solo dopo il tuo sì e impara a ogni giro quali fonti rendono.</li>
+      <li><strong>/omnia-consiglio</strong>: prima di una decisione importante, da 3 a 5 lenti di ruolo (statistica, software, board, finanza, prodotto, brevetti, dati e altre) danno verdetto, rilievi e una verifica con soglia, ognuna con le sue fonti.</li>
+      <li><strong>/omnia-armonia</strong>: dopo il consiglio, una decisione sola con i criteri in ordine (vincoli, reversibilità, misura, costo, obiettivi) e i dissensi scritti.</li>
+    </ul>
+  </section>
+
+  <section id="chatgpt">
+    <h2>4 · CON CHATGPT</h2>
+    <p class="sub">Attraverso Codex, il programma da terminale di OpenAI, incluso nei piani ChatGPT.</p>
+    <div class="card ok"><span class="tag ok">Collegato da OMNIA, tramite Codex</span>
+      <p>Installa Codex, accedi con il tuo account ChatGPT (<code>codex login</code>) e poi scrivi gli stessi comandi:</p>
+<pre><code>./omnia mcp
+./omnia skills</code></pre>
+      <p>Codex vede gli stessi strumenti di memoria e le stesse skill di Claude, e legge la stessa memoria condivisa: quello che impara uno lo trova anche l'altro.</p>
+    </div>
+    <ul>
+      <li>Con Claude Code e Codex entrambi installati, nelle stanze Claude costruisce e Codex controlla. È il modo che dà i risultati migliori. Senza Codex il controllo lo fa una seconda sessione di Claude.</li>
+      <li><strong>ChatGPT nel browser o nell'app</strong> non è collegato: non vede il tuo computer. Se ti serve lì, cerca con <code>./omnia search</code> e incolla solo il risultato che vuoi condividere.</li>
+    </ul>
+  </section>
+
+  <section id="gemini">
+    <h2>5 · CON GEMINI</h2>
+    <p class="sub">Oggi OMNIA non si collega a Gemini da sola.</p>
+    <div class="card warn"><span class="tag warn">Non ancora collegato</span>
+      <p><strong>Gemini nel browser o nell'app</strong>: come per ChatGPT, cerca con <code>./omnia search</code> e incolla solo il risultato.</p>
+      <p><strong>Gemini da terminale</strong> accetta server MCP come Claude Code e Codex. Il collegamento si scrive a mano nel file <code>~/.gemini/settings.json</code>, con il percorso vero della tua cartella di OMNIA al posto di <code>CARTELLA</code>:</p>
+<pre><code>{
+  "mcpServers": {
+    "omnia": {
+      "command": "CARTELLA/.venv/bin/python",
+      "args": ["-X", "utf8", "CARTELLA/motore/atlas_mcp.py"]
+    }
+  }
+}</code></pre>
+      <p>Questo collegamento non l'abbiamo ancora provato noi: se lo usi, dicci com'è andata. Le skill (/omnia-stanza e le altre) sono scritte per Claude Code e Codex.</p>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <h2>6 · CHE COSA ESCE DAL COMPUTER</h2>
+    <div class="grid">
+      <div class="card"><span class="tag ok">Resta qui</span><h3>Documenti e indici</h3><p>OMNIA legge e indicizza sul tuo computer. Non modifica, non sposta e non cancella i tuoi file. Tutto quello che costruisce sta nella cartella <code>data/</code>.</p></div>
+      <div class="card"><span class="tag mute">Va all'assistente</span><h3>Quello che l'assistente legge</h3><p>Quando Claude o Codex usano la memoria, i brani che aprono entrano nella conversazione e arrivano al loro fornitore, come qualsiasi testo che incolli in chat.</p></div>
+      <div class="card"><span class="tag mute">Al server degli inviti</span><h3>Solo l'attivazione</h3><p>Codice, nome scelto, sistema, versione e un numero casuale dell'installazione. Mai documenti, nomi di file, ricerche o la password.</p></div>
+    </div>
+    <p>Vuoi che non esca niente? Il pulsante accanto a ◇ STANZA ha il modo <strong>Solo locale</strong>: le stanze le fa un modello sul tuo computer (serve abbastanza RAM). «Fallo rileggere» chiede sempre conferma prima di mandare un testo al cloud.</p>
+    <p>OMNIA è riservata: il programma e questa guida sono per te, non vanno girati ad altre persone. Ogni invito è personale.</p>
+  </section>
+
+  <section id="comandi">
+    <h2>7 · I COMANDI DA RICORDARE</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Comando</th><th>A che cosa serve</th></tr></thead>
+      <tbody>
+        <tr><td><code>./omnia open</code></td><td>la rete nel browser</td></tr>
+        <tr><td><code>./omnia search "…"</code></td><td>ricerca dal terminale</td></tr>
+        <tr><td><code>./omnia add</code> · <code>remove</code></td><td>aggiungere o togliere una cartella</td></tr>
+        <tr><td><code>./omnia build</code></td><td>rileggere le cartelle adesso; di notte lo fa da sola con <code>./omnia schedule</code></td></tr>
+        <tr><td><code>./omnia mcp</code> · <code>memoria</code> · <code>skills</code></td><td>collegare Claude Code e Codex</td></tr>
+        <tr><td><code>./omnia doctor</code></td><td>che cosa manca su questo computer</td></tr>
+        <tr><td><code>./omnia health</code></td><td>lo stato di ogni parte, con l'azione da fare</td></tr>
+        <tr><td><code>./omnia update</code></td><td>la versione nuova, con il tuo codice; <code>--indietro</code> per tornare alla precedente</td></tr>
+        <tr><td><code>./omnia esporta</code></td><td>uno zip per portare tutto su un altro computer (<code>./omnia ripristina</code>)</td></tr>
+        <tr><td><code>./omnia stanza guida</code></td><td>il giro guidato delle stanze</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="aiuto">
+    <h2>8 · SE QUALCOSA NON VA</h2>
+    <ul>
+      <li><code>./omnia health</code> e <code>./omnia accesso</code> dicono quasi sempre il motivo.</li>
+      <li>Scrivi a chi ti ha invitato con tre cose: <code>./omnia version</code>, il comando che hai lanciato e il messaggio che hai ricevuto, anche una foto del Terminale.</li>
+      <li>Senza rete OMNIA continua a funzionare per 7 giorni, poi chiede di collegarsi per verificare il codice.</li>
+    </ul>
+  </section>
+
+  <footer>OMNIA · solo su invito · Plantiverse S.R.L.</footer>
+</main>
+</body>
+</html>
