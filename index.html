@@ -75,7 +75,7 @@ const API = 'https://omnia-inviti.fancy-snow-8c71.workers.dev';
 const $ = id => document.getElementById(id);
 let cartella = 'omnia';
 const PASSI = {
-  mac: () => [`Apri lo zip scaricato: nasce la cartella <code>${cartella}</code>.`, 'Apri il Terminale (Applicazioni › Utility).',
+  mac: () => [`In Download fai doppio clic su <code>${cartella}.zip</code> (Chrome non lo apre da solo): nasce la cartella <code>${cartella}</code>.`, 'Apri il Terminale (Applicazioni › Utility).',
               `Scrivi <code>bash ~/Downloads/${cartella}/install.sh</code> e premi Invio.`, 'Si apre il benvenuto nel browser: da lì fai tutto.'],
   win: () => [`Fai clic destro sullo zip e scegli «Estrai tutto»: nasce la cartella <code>${cartella}</code>.`, 'Apri PowerShell dal menu Start.',
               `Scrivi <code>powershell -ExecutionPolicy Bypass -File $HOME\\Downloads\\${cartella}\\${cartella}\\install.ps1</code> e premi Invio.`,
